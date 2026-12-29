@@ -51,6 +51,24 @@ flowchart LR
 | `get_recipe` | Reads the amounts and steps of one recipe | "How do I make the lentil soup?" |
 | `find_swap` | Finds a replacement for an ingredient | "I have no eggs. What can I use in the pancakes?" |
 
+### A real answer
+
+I asked the chat: **"I have no eggs. What can I use in the pancakes?"**
+
+It looked up the egg swap, searched the recipes, read the pancake recipe, and answered:
+
+> For the Banana oat pancakes from this site, you need 2 ripe bananas, 2 eggs and 80 g oats.
+>
+> Use ground flaxseed instead of egg: 1 tablespoon ground flaxseed mixed with 3 tablespoons water per egg. The pancakes
+> will be softer.
+
+The amounts and the swap match `recipes.js`.
+
+<img src="docs/chat-answer.jpg" width="400" alt="The chat's steps, Looking through the recipes and Reading the recipe, above its full answer about replacing eggs with ground flaxseed">
+
+The quote is the main part of the answer. It came through OpenRouter's automatic model choice in December 2026, and another
+model may word it differently.
+
 The assistant is told to recommend only recipes from the site, and never to promise that a dish is safe for an allergy.
 
 ## Turn on the chat's answers
