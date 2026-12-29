@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tick what you have and find something to cook. A small AI Connect demo.">
+<title>Open Fridge: cook what you have</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>What's in your fridge?</h1>
+  <p>Tick what you have to find a recipe. For swaps and other questions, ask the kitchen assistant.</p>
+</header>
+<main>
+  <div>
+    <section aria-labelledby="have">
+      <h2 id="have">I have</h2>
+      <div id="shelf"></div>
+      <p class="note">Salt, pepper, oil and water are assumed.</p>
+    </section>
+    <section aria-labelledby="cook">
+      <div class="row"><h2 id="cook">I can cook</h2><button id="clear" type="button" hidden>Clear ingredients</button></div>
+      <p id="status" role="status"></p>
+      <div id="recipes"></div>
+    </section>
+  </div>
+  <aside aria-label="Kitchen assistant">
+    <aiconnect-chat variant="inline" credit heading="Kitchen assistant"
+      system="You are the kitchen assistant of a small recipe site. Search the site's recipes before you recommend one, and recommend only recipes from the site. Say which ingredients are missing. For a replacement, use find_swap first; if the site lists none, you may suggest one and say it is your own suggestion. Never promise a dish is safe for an allergy: tell the visitor to check labels. Keep answers short and answer in the visitor's language."
+      suggestions='["What can I cook with the ingredients I ticked?", "Something vegan in under 20 minutes", "I have no eggs. What can I use in the pancakes?"]'
+      tool-labels='{"find_recipes": "Looking through the recipes", "get_recipe": "Reading the recipe", "find_swap": "Looking for a swap"}'></aiconnect-chat>
+  </aside>
+</main>
+<script src="recipes.js"></script>
+<script src="app.js"></script>
+<!-- Once you have a TensorPass site key, add data-site-key="tpk_..." to this tag. See README.md. -->
+<script src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1.27/dist/aiconnect-elements.js" defer></script>
+</body>
+</html>
