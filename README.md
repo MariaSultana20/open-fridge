@@ -5,6 +5,8 @@
 Open Fridge is a small recipe site with a chat assistant built on [AI Connect](https://github.com/tensorpass/aiconnect).
 It is plain HTML, CSS and JavaScript, with no server, no build step and nothing to install.
 
+**[Open the live demo](https://mariasultana20.github.io/open-fridge/)**
+
 ![Open Fridge with bread, egg and spinach ticked. The bread omelette comes first, marked "You have everything".](docs/screenshot.jpg)
 
 ## What it does
@@ -98,6 +100,6 @@ Seven tests cover the ingredient names, the order of the results, the time and d
 - [x] Recipe finder, tested on desktop and phone sizes
 - [x] The chat's three tools, tested by calling them directly
 - [ ] The chat with a real AI answer
-- [ ] A live demo online
+- [x] A [live demo](https://mariasultana20.github.io/open-fridge/) on GitHub Pages
 
 Built by [MariaSultana20](https://github.com/MariaSultana20) with the help of Claude.
