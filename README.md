@@ -99,7 +99,7 @@ Seven tests cover the ingredient names, the order of the results, the time and d
 
 - [x] Recipe finder, tested on desktop and phone sizes
 - [x] The chat's three tools, tested by calling them directly
-- [ ] The chat with a real AI answer
+- [x] The chat with real AI answers, tested by hand with an OpenRouter account
 - [x] A [live demo](https://mariasultana20.github.io/open-fridge/) on GitHub Pages
 
 Built by [MariaSultana20](https://github.com/MariaSultana20) with the help of Claude.
