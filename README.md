@@ -1,42 +1,103 @@
 # Open Fridge
 
-Tick what you have in the kitchen and see what you can cook. A chat built with
-[AI Connect](https://github.com/tensorpass/aiconnect) answers questions about the recipes and suggests swaps.
+**Tick what's in your kitchen and see what you can cook.**
 
-It is a static page with no build step and no server. The chat has three tools, `find_recipes`, `get_recipe` and
-`find_swap`, which run in the page and use the same code as the ingredient buttons. The assistant can therefore see
-the ingredients you ticked.
+Open Fridge is a small recipe site with a chat assistant built on [AI Connect](https://github.com/tensorpass/aiconnect).
+It is plain HTML, CSS and JavaScript, with no server, no build step and nothing to install.
 
-## Status
+![Open Fridge with bread, egg and spinach ticked. The bread omelette comes first, marked "You have everything".](docs/screenshot.jpg)
 
-The recipe finder is tested. The chat's tools work when called directly, but the chat has not been tested with a real
-AI answer yet. Built with the help of Claude.
+## What it does
+
+- **Finds recipes from your ingredients.** The recipes you can cook right now come first. The others say what is missing.
+- **Understands everyday names.** "Cherry tomatoes" counts as tomato and "spaghetti" as pasta, but milk is not taken for
+  coconut milk.
+- **Gives the chat the same recipes.** The assistant can search them, read one out and look up a swap, and it can use the
+  ingredients you ticked.
+- **Works without AI.** The recipe finder needs no account.
 
 ## Run it
 
+You need Python 3, which serves the files on your computer.
+
 ```bash
+git clone https://github.com/MariaSultana20/open-fridge.git
+cd open-fridge
 python3 -m http.server 4620
 ```
 
-Open http://localhost:4620. The recipe finder works right away. To get answers from the chat, connect an AI account
-through the options it shows, or add a site key.
+Then open http://localhost:4620.
 
-## Add a site key
+Try ticking **bread** and **egg**: the bread omelette, my own recipe, comes first.
 
-A TensorPass site key gives each visitor a few free answers without signing in. Create one at
-https://plan.tensorpass.app/sites, then add `data-site-key="tpk_..."` to the last script tag in `index.html`.
-The key is public and is meant to be in the page. Free questions go to an AI provider that may use them for training.
+## How the chat works
 
-## Test
+The page gives the AI three tools. They run in the visitor's browser and use the same search as the ingredient buttons.
+
+```mermaid
+flowchart LR
+  A[You ask a question] --> B[AI model]
+  B -->|calls a tool| C[Tools in app.js]
+  C -->|looks up| D[recipes.js]
+  C -->|returns the result| B
+  B --> E[Answer in the chat]
+```
+
+| Tool | What it does | A question that needs it |
+|---|---|---|
+| `find_recipes` | Searches by ingredients, time or diet | "Something vegan in under 20 minutes" |
+| `get_recipe` | Reads the amounts and steps of one recipe | "How do I make the lentil soup?" |
+| `find_swap` | Finds a replacement for an ingredient | "I have no eggs. What can I use in the pancakes?" |
+
+The assistant is told to recommend only recipes from the site, and never to promise that a dish is safe for an allergy.
+
+## Turn on the chat's answers
+
+The chat needs an AI account to answer. There are two ways to give it one:
+
+1. **A site key.** Create one at https://plan.tensorpass.app/sites and add `data-site-key="tpk_..."` to the last script tag
+   in `index.html`. Each visitor then gets 3 free answers in 24 hours without signing in. The key is public by design.
+2. **The visitor's own account**, through the options the chat shows.
+
+**Privacy:** free answers may be used to train AI models. If you sign in with OpenRouter, its key is kept in your browser,
+where the page's scripts can read it. Use an account with a low spending limit, and keep private details out of the chat.
+
+## Add a recipe
+
+Add an entry to `RECIPES` in `recipes.js`. Its ingredients get their buttons on the page by themselves.
+
+```js
+{ id: 'bread-omelette', name: 'Bread omelette', minutes: 10, serves: 2, diet: ['vegetarian'],
+  ingredients: { egg: '2', bread: '4 slices' },
+  steps: ['Crack the eggs into a wide bowl...', 'Soak the bread in the egg...'] },
+```
+
+Write ingredient names in the singular, as in `egg`.
+
+## Test it
+
+With [Node.js](https://nodejs.org) installed:
 
 ```bash
 node --test
 ```
 
-## Files
+Seven tests cover the ingredient names, the order of the results, the time and diet filters, and the swaps.
+
+## What's in the project
 
 | File | What it holds |
 |---|---|
 | `index.html`, `style.css` | The page and the chat element |
-| `recipes.js` | The recipes, swaps and search |
+| `recipes.js` | The recipes, the swaps and the search |
 | `app.js` | The ingredient buttons and the chat's tools |
+| `recipes.test.js` | The tests |
+
+## Status
+
+- [x] Recipe finder, tested on desktop and phone sizes
+- [x] The chat's three tools, tested by calling them directly
+- [ ] The chat with a real AI answer
+- [ ] A live demo online
+
+Built by [MariaSultana20](https://github.com/MariaSultana20) with the help of Claude.
